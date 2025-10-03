@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cute Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fceabb, #f8b500);
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    /* Karakter */
+    .character {
+      width: 200px;
+      margin: 20px auto;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Chat box */
+    .chat-box {
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      width: 90%;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .messages {
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      background: #fafafa;
+      border-radius: 10px;
+    }
+
+    .user { color: #007bff; }
+    .bot { color: #28a745; }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Finance tracker */
+    .tracker {
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      width: 90%;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .total {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🐰 My Cute Assistant 🐱</h1>
+
+  <!-- Karakter -->
+  <img src="https://media.tenor.com/mVs4a9yiY08AAAAi/cute-cat.gif" alt="Cute Character" class="character">
+
+  <!-- Chat -->
+  <div class="chat-box">
+    <h2>💬 Chat with Me</h2>
+    <div class="messages" id="messages"></div>
+    <input type="text" id="userInput" placeholder="Say something...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <!-- Finance Tracker -->
+  <div class="tracker">
+    <h2>💰 Finance Tracker</h2>
+    <input type="text" id="desc" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+    <button onclick="addTransaction()">Add</button>
+
+    <table id="transactionTable">
+      <tr>
+        <th>Description</th>
+        <th>Amount</th>
+      </tr>
+    </table>
+
+    <div class="total">Total: <span id="total">0</span></div>
+  </div>
+
+  <!-- Sound effects -->
+  <audio id="hop" src="https://www.myinstants.com/media/sounds/cartoon-hop.mp3"></audio>
+  <audio id="meow" src="https://www.myinstants.com/media/sounds/meow_1.mp3"></audio>
+
+  <script>
+    // Chatbot sederhana
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const msg = input.value.trim();
+      if (msg === "") return;
+
+      const messages = document.getElementById("messages");
+      messages.innerHTML += "<div class='user'>You: " + msg + "</div>";
+
+      let reply = "Hmm, I’m not sure what to say 🐰";
+      let sound = null;
+
+      if (msg.toLowerCase().includes("hello") || msg.toLowerCase().includes("hai")) {
+        reply = "Hai! Aku siap nemenin kamu 🐱✨";
+        sound = "hop";
+      } else if (msg.toLowerCase().includes("how are you")) {
+        reply = "Aku baik-baik aja! Kamu gimana? 🐰";
+      } else if (msg.toLowerCase().includes("thank")) {
+        reply = "Sama-sama! Seneng bisa bantu 🐱💕";
+        sound = "meow";
+      }
+
+      messages.innerHTML += "<div class='bot'>Assistant: " + reply + "</div>";
+      messages.scrollTop = messages.scrollHeight;
+
+      // Text-to-Speech
+      const utterance = new SpeechSynthesisUtterance(reply);
+      utterance.lang = "id-ID"; // bisa diganti "en-US"
+      speechSynthesis.speak(utterance);
+
+      // Sound effect
+      if (sound) {
+        document.getElementById(sound).play();
+      }
+
+      input.value = "";
+    }
+
+    // Finance tracker
+    let total = 0;
+    function addTransaction() {
+      const desc = document.getElementById("desc").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+
+      if (!desc || isNaN(amount)) return alert("Isi data dengan benar!");
+
+      const table = document.getElementById("transactionTable");
+      const row = table.insertRow();
+      row.insertCell(0).innerText = desc;
+      row.insertCell(1).innerText = amount;
+
+      total += amount;
+      document.getElementById("total").innerText = total;
+
+      document.getElementById("desc").value = "";
+      document.getElementById("amount").value = "";
+    }
+  </script>
+
+</body>
+</html>
